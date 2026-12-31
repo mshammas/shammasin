@@ -27,7 +27,6 @@ window.SONGS = [
  {id:"aalorungi",m3:"7908",y3:667,t:"Aalorungi Arangorungi",n:"ആളൊരുങ്ങി അരങ്ങൊരുങ്ങി",l:"ml",s:"4.5",raag:"To confirm",film:"Ente Mamattikkuttiyammakku (1983)",ms:1430,y:1166},
  {id:"manikya",m3:"maanikkya-malaraaya",y3:462,t:"Manikya Malaraya",n:"മാണിക്യ മലരായ",l:"ml",s:"4.5",raag:"To confirm"},
  {id:"illimulam",m3:"8757",y3:671,t:"Illimulam Kayalile",n:"ഇല്ലിമുളം കാടുകളിൽ",l:"ml",s:"1.5",raag:"Bilawal",note:"Shankarabharanam (Bilawal)",film:"Mudiyanaya Puthran (play)",q:"Is this the right Illimulam?"},
- {id:"iruloka",t:"Iru Looga",n:"",l:"ml",s:"4.5",raag:"To confirm"},
  {id:"naaliya",m3:"33285",y3:667,t:"Naaliya Likkathitt",n:"ഞാലിയലിക്കത്തിട്ട്",l:"ml",s:"4.5",raag:"To confirm",film:"Daivanamathil"},
  {id:"viriyunna",t:"Viriyunna",n:"വിരിയുന്ന മുല്ലപ്പൂവിന്റെ",words:`വിരിയുന്ന മുല്ലപ്പൂവിന്റെ
 പരിമളമെങ്ങും വീശിടുന്നല്ലോ (2)
