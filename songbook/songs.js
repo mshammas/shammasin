@@ -4,7 +4,7 @@ window.SECTIONS = ["Yaman","Des","Pahadi","Darbari","Bilawal","Bhoop","Shivaranj
 window.SONGS = [
  {id:"innale",m3:"9897",y3:671,t:"Innale Mayangumbol",n:"ഇന്നലെ മയങ്ങുമ്പോൾ",l:"ml",s:"1.5",raag:"Yaman",note:"Yaman Kalyan",film:"Anweshichu Kandethiyilla (1967)",ms:949,y:1182},
  {id:"kadale",m3:"kadale-neelakkadale",y3:619,t:"Kadale (Neelakkadale)",n:"കടലേ നീലക്കടലേ",l:"ml",s:"1.5",raag:"Yaman",note:"Yaman Kalyan",film:"Dweepu (1977)",ms:4142,y:1147,q:"Is this the right Kadale?"},
- {id:"cherupathil",t:"Cherupathil",n:"ചെറുപ്പത്തിൽ",l:"ml",s:"4.5",raag:"Des"},
+ {id:"cherupathil",m3:"67719",y3:667,t:"Cherupathil Nammal Randum",n:"ചെറുപ്പത്തിൽ നമ്മൾ രണ്ടും",l:"ml",s:"4.5",raag:"Des",film:"Kappiri Thuruthu (2016)"},
  {id:"ajirooth",gm:"716-aji-rooth-kar-ab-kahan-jaiyega-अजी-रूठकर-अब-कहाँ-जाईयेगा",t:"Aji Rooth Kar Ab",n:"अजी रूठ कर अब",l:"hi",s:"1.5",raag:"Des",film:"Arzoo (1965)",m:"^aa?j+i+ r(u|oo)th"},
  {id:"sausaal",gm:"459-sou-saal-pehle-mujhe-tumse-pyar-सौ-साल-पहले-मुझे-तुमसे-प्यार",t:"Sau Saal Pehle",n:"सौ साल पहले",l:"hi",s:"4.5",raag:"Pahadi",film:"Jab Pyar Kisi Se Hota Hai (1961)",m:"^s(au|ou) sa+l pa?e?hle"},
  {id:"chahoonga",gm:"571-chahunga-main-tujhe-चाहूँगा-मैं-तुझे-साँझ-सवेरे",t:"Chahoonga Main Tujhe",n:"चाहूँगा मैं तुझे",l:"hi",s:"4.5",raag:"Pahadi",film:"Dosti (1964)",m:"^cha+h(oo|u)n?ga ma?e?in tujhe"},
