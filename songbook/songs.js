@@ -4,8 +4,8 @@ window.SECTIONS = ["Yaman","Des","Pahadi","Darbari","Bilawal","Bhoop","Shivaranj
 window.SONGS = [
  {id:"innale",m3:"9897",y3:671,t:"Innale Mayangumbol",n:"ഇന്നലെ മയങ്ങുമ്പോൾ",l:"ml",s:"1.5",raag:"Yaman",note:"Yaman Kalyan",film:"Anweshichu Kandethiyilla (1967)",ms:949,y:1182},
  {id:"kadale",m3:"kadale-neelakkadale",y3:619,t:"Kadale (Neelakkadale)",n:"കടലേ നീലക്കടലേ",l:"ml",s:"1.5",raag:"Yaman",note:"Yaman Kalyan",film:"Dweepu (1977)",ms:4142,y:1147,q:"Is this the right Kadale?"},
- {id:"cherupathil",m3:"67719",y3:667,t:"Cherupathil Nammal Randum",n:"ചെറുപ്പത്തിൽ നമ്മൾ രണ്ടും",l:"ml",s:"4.5",raag:"Des",film:"Kappiri Thuruthu (2016)"},
  {id:"ajirooth",gm:"716-aji-rooth-kar-ab-kahan-jaiyega-अजी-रूठकर-अब-कहाँ-जाईयेगा",t:"Aji Rooth Kar Ab",n:"अजी रूठ कर अब",l:"hi",s:"1.5",raag:"Des",film:"Arzoo (1965)",m:"^aa?j+i+ r(u|oo)th"},
+ {id:"cherupathil",m3:"67719",y3:667,t:"Cherupathil Nammal Randum",n:"ചെറുപ്പത്തിൽ നമ്മൾ രണ്ടും",l:"ml",s:"4.5",raag:"Des",film:"Kappiri Thuruthu (2016)"},
  {id:"sausaal",gm:"459-sou-saal-pehle-mujhe-tumse-pyar-सौ-साल-पहले-मुझे-तुमसे-प्यार",t:"Sau Saal Pehle",n:"सौ साल पहले",l:"hi",s:"4.5",raag:"Pahadi",film:"Jab Pyar Kisi Se Hota Hai (1961)",m:"^s(au|ou) sa+l pa?e?hle"},
  {id:"chahoonga",gm:"571-chahunga-main-tujhe-चाहूँगा-मैं-तुझे-साँझ-सवेरे",t:"Chahoonga Main Tujhe",n:"चाहूँगा मैं तुझे",l:"hi",s:"4.5",raag:"Pahadi",film:"Dosti (1964)",m:"^cha+h(oo|u)n?ga ma?e?in tujhe"},
  {id:"aajki",gm:"1045-aaj-ki-raat-mere-dil-ki-आज-की-रात-मेरे-दिल-की-सलामी-ले-ल",t:"Aaj Ki Raat Mere",n:"आज की रात मेरे",l:"hi",s:"4.5",raag:"Pahadi",film:"Ram Aur Shyam (1967)",m:"^aa?j ki ra+t mere"},
@@ -23,11 +23,11 @@ window.SONGS = [
  {id:"maanennum",m3:"7198",y3:619,t:"Maanennum Vilikkilla",n:"മാനെന്നും വിളിക്കില്ല",l:"ml",s:"4.5",raag:"To confirm",film:"Neelakkuyil (1954)",ms:1757,y:1066},
  {id:"orukotta",m3:"8316",y3:619,t:"Oru Kotta Ponnundallo",n:"ഒരു കൊട്ട പൊന്നുണ്ടല്ലോ",l:"ml",s:"4.5",raag:"To confirm",film:"Kuttikkuppayam (1964)",ms:8253,y:1083},
  {id:"kandam",m3:"13363",y3:619,t:"Kandam Vachoru Koott",n:"കണ്ടം ബെച്ചൊരു കോട്ട്",l:"ml",s:"4.5",raag:"To confirm",film:"Kandam Becha Kottu (1961)",ms:2023,y:1040},
- {id:"madura",m3:"12015",y3:619,t:"Madura Pathinezhu Kari",n:"മധുരപ്പതിനേഴുകാരി",l:"ml",s:"1.5",raag:"To confirm",film:"Ammaye Kaanaan (1963)",ms:268,y:1066},
  {id:"aalorungi",m3:"7908",y3:667,t:"Aalorungi Arangorungi",n:"ആളൊരുങ്ങി അരങ്ങൊരുങ്ങി",l:"ml",s:"4.5",raag:"To confirm",film:"Ente Mamattikkuttiyammakku (1983)",ms:1430,y:1166},
  {id:"manikya",m3:"maanikkya-malaraaya",y3:462,t:"Manikya Malaraya",n:"മാണിക്യ മലരായ",l:"ml",s:"4.5",raag:"To confirm"},
  {id:"illimulam",m3:"8757",y3:671,t:"Illimulam Kayalile",n:"ഇല്ലിമുളം കാടുകളിൽ",l:"ml",s:"1.5",raag:"Bilawal",note:"Shankarabharanam (Bilawal)",film:"Mudiyanaya Puthran (play)",q:"Is this the right Illimulam?"},
  {id:"naaliya",m3:"33285",y3:667,t:"Naaliya Likkathitt",n:"ഞാലിയലിക്കത്തിട്ട്",l:"ml",s:"4.5",raag:"To confirm",film:"Daivanamathil"},
+ {id:"madura",m3:"12015",y3:619,t:"Madura Pathinezhu Kari",n:"മധുരപ്പതിനേഴുകാരി",l:"ml",s:"1.5",raag:"To confirm",film:"Ammaye Kaanaan (1963)",ms:268,y:1066},
  {id:"viriyunna",t:"Viriyunna",n:"വിരിയുന്ന മുല്ലപ്പൂവിന്റെ",words:`വിരിയുന്ന മുല്ലപ്പൂവിന്റെ
 പരിമളമെങ്ങും വീശിടുന്നല്ലോ (2)
 ആ.... ആ.... ആ....
