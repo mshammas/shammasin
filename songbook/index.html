@@ -43,6 +43,7 @@ nav .home{flex:0 0 auto;color:var(--gold)}
 #frames iframe{width:100%;border:0;border-radius:10px;background:#fff;margin-top:12px;display:block}
 main{overflow-x:clip}
 #frames iframe.m3{margin-left:-16px;width:calc(100% + 32px);border-radius:0}
+#frames iframe.hl{width:375px;margin-left:calc((100% - 375px)/2)}
 #frames iframe.ms{margin-left:-60px;width:calc(100% + 76px)}
 #next{flex:2;font-size:18px;font-weight:700;background:var(--gold);color:#17120a}#next:disabled{background:var(--card);color:var(--mut)}
 nav button{min-height:60px}
@@ -100,15 +101,15 @@ function list() {
   if (!box.children.length) box.append(el("p", "empty", "No song matches that search."));
 }
 const alt = {}; // songs switched to the backup page this session
-const site = s => s.gm ? "gm" : s.m3 && !alt[s.id] ? "m3" : s.ms ? "ms" : "";
-const page = s => site(s) === "m3" ? "https://m3db.com/lyric/" + s.m3 : s.gm ? "https://geetmanjusha.com/lyrics/" + encodeURIComponent(s.gm) : s.ms ? "https://ml.msidb.org/s.php?" + s.ms : "";
+const site = s => s.gm ? "gm" : s.hl ? "hl" : s.m3 && !alt[s.id] ? "m3" : s.ms ? "ms" : "";
+const page = s => site(s) === "m3" ? "https://m3db.com/lyric/" + s.m3 : s.hl ? "https://www.hindilyrics4u.com/song/" + s.hl + ".htm" : s.gm ? "https://geetmanjusha.com/lyrics/" + encodeURIComponent(s.gm) : s.ms ? "https://ml.msidb.org/s.php?" + s.ms : "";
 // Embedded lyrics pages: current one visible, neighbours loaded ahead, far ones dropped.
 function frames(o, i) {
   const near = o.filter((s, k) => Math.abs(k - i) <= 2 && !words(s) && page(s)), box = $("frames");
   [...box.children].forEach(f => { if (!near.some(s => s.id === f.dataset.id)) f.remove(); });
   near.forEach(s => {
     let f = [...box.children].find(f => f.dataset.id === s.id); if (f && f.dataset.site !== site(s)) { f.remove(); f = null; }
-    if (!f) { f = el("iframe", site(s)); f.dataset.id = s.id; f.dataset.site = site(s); f.title = "Lyrics page for " + s.t; f.setAttribute("sandbox", "allow-same-origin"); f.style.height = ({gm: 3400, m3: 4800, ms: 7000})[site(s)] + "px"; f.src = page(s); box.append(f); }
+    if (!f) { f = el("iframe", site(s)); f.dataset.id = s.id; f.dataset.site = site(s); f.title = "Lyrics page for " + s.t; f.setAttribute("sandbox", "allow-same-origin"); f.style.height = ({gm: 3400, hl: 4800, m3: 4800, ms: 7000})[site(s)] + "px"; f.src = page(s); box.append(f); }
     f.hidden = s !== o[i];
   });
 }
@@ -142,7 +143,7 @@ function show() {
   $("ed").onclick = () => edit(s);
   // Open embedded pages at the words, just past the site header.
   const fr = document.querySelector("#frames iframe:not([hidden])"), bar = document.querySelector("#song header").offsetHeight;
-  scrollTo(0, fr ? fr.getBoundingClientRect().top + scrollY + ({gm: 165, m3: s.y3 - 50, ms: s.y - 5})[site(s)] - bar : 0); awake();
+  scrollTo(0, fr ? fr.getBoundingClientRect().top + scrollY + ({gm: 165, hl: s.yh - 8, m3: s.y3 - 50, ms: s.y - 5})[site(s)] - bar : 0); awake();
 }
 function edit(s) {
   $("eS").value = scale(s); $("eL").value = words(s); $("eL").lang = s.l; $("eR").textContent = "";

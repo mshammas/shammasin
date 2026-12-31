@@ -1,5 +1,5 @@
 // Tonight's set. `raag` decides the section; order inside a section is the order here.
-// Lyrics pages: gm geetmanjusha, m3 m3db, ms msidb (backup). y3 / y: where the words start on m3db / msidb (px). m: title pattern used when importing a lyrics file.
+// Lyrics pages: gm geetmanjusha, m3 m3db, ms msidb (backup), hl hindilyrics4u (yh: where its Hindi image starts). y3 / y: where the words start on m3db / msidb (px). m: title pattern used when importing a lyrics file.
 window.SECTIONS = ["Yaman","Des","Pahadi","Darbari","Bilawal","Bhoop","Shivaranjani","Kirwani","Pilu / Kaapi","To confirm","Bhairavi"];
 window.SONGS = [
  {id:"innale",m3:"9897",y3:671,t:"Innale Mayangumbol",n:"ഇന്നലെ മയങ്ങുമ്പോൾ",l:"ml",s:"1.5",raag:"Yaman",note:"Yaman Kalyan",film:"Anweshichu Kandethiyilla (1967)",ms:949,y:1182},
@@ -15,7 +15,7 @@ window.SONGS = [
  {id:"chaudhvin",gm:"347-chaudavin-ka-chand-ho-चौदहवीं-का-चांद-हो-या-आफताब-हो",t:"Chaudhvin Ka Chand",n:"चौदहवीं का चाँद",l:"hi",s:"4.5",raag:"Pahadi",film:"Chaudhvin Ka Chand (1960)",m:"^chaudh?a?vin ka chand ho"},
  {id:"suhani",gm:"561-suhani-raat-dhal-chuki-सुहानी-रात-ढ़ल-चुकी-ना-जाने-तु",t:"Suhani Raat Dhal Chuki",n:"सुहानी रात ढल चुकी",l:"hi",s:"4.5",raag:"Pahadi",film:"Dulari (1949)",m:"^suha+ni ra+t dhal"},
  {id:"arabi",m3:"12138",y3:719,t:"Arabi Kadaloru Manavalan",n:"അറബിക്കടലൊരു മണവാളൻ",l:"ml",s:"",raag:"Bhoop",note:"Mohanam",film:"Bhargavi Nilayam (1964)",ms:377,y:1232},
- {id:"baharon",t:"Baharon Phool Barsao",n:"बहारों फूल बरसाओ",l:"hi",s:"",raag:"Shivaranjani",film:"Suraj (1966)",m:"^bah?a+ro+n? ph(oo|u)l"},
+ {id:"baharon",hl:"baharo_phool_barsaao_mera_mahboob_aaya_hai",yh:1706,t:"Baharon Phool Barsao",n:"बहारों फूल बरसाओ",l:"hi",s:"",raag:"Shivaranjani",film:"Suraj (1966)",m:"^bah?a+ro+n? ph(oo|u)l"},
  {id:"meradil",gm:"775-mera-dil-ye-pukare-aa-ja-मेरा-दिल-ये-पुकारे-आ-जा",t:"Mera Dil Yeh Pukare Aaja",n:"मेरा दिल ये पुकारे आजा",l:"hi",s:"1.5",raag:"Kirwani",film:"Nagin (1954)",m:"^mera dil yeh? pukare"},
  {id:"zohra",gm:"796-aai-meri-zohra-jabeen-ऐ-मेरी-जोहराजबीं-तुझे-मालूम-नह",t:"Ae Meri Zohra Jabeen",n:"ऐ मेरी ज़ोहरा जबीं",l:"hi",s:"4.5",raag:"Pilu / Kaapi",note:"Pilu",film:"Waqt (1965)",m:"^a+y?[ei] meri zoh?ra"},
  {id:"kayal",m3:"11829",y3:667,t:"Kayalarikath",n:"കായലരികത്ത്",l:"ml",s:"4.5",raag:"Pilu / Kaapi",note:"Kaapi",film:"Neelakkuyil (1954)",ms:1752,y:1099},
