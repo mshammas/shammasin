@@ -81,6 +81,7 @@ let mine = {}; try { mine = JSON.parse(localStorage.getItem(KEY)) || {}; } catch
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(mine)); return true; } catch (e) { alert("Could not save on this device."); return false; } };
 const val = (s, k) => (mine[s.id] && mine[s.id][k] != null) ? mine[s.id][k] : (s[k] || "");
 const raag = s => val(s, "raag"), scale = s => val(s, "s"), words = s => val(s, "words");
+const title = s => s.l === "ml" && s.n ? s.n : s.t, other = s => title(s) === s.n ? s.t : s.n; // Malayalam songs show their Malayalam title
 const label = s => raag(s) === s.raag && s.note ? s.note : raag(s);
 const order = () => SECTIONS.flatMap(r => SONGS.filter(s => raag(s) === r));
 const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
@@ -93,7 +94,7 @@ function list() {
     if (q && ![s.t, s.n, label(s), raag(s), scale(s), s.film].join(" ").toLowerCase().includes(q)) return;
     if (raag(s) !== sec) { sec = raag(s); box.append(el("h2", "", sec === "To confirm" ? "Raag to confirm" : sec)); }
     const b = el("button", "row" + (s.id === last ? " on" : "")); b.append(el("span", "num", i + 1));
-    const n = el("span", "nm", s.t); if (s.n) n.append(el("small", "", s.n)); b.append(n);
+    const n = el("span", "nm", title(s)); if (other(s)) n.append(el("small", "", other(s))); b.append(n);
     if (words(s)) b.append(el("span", "has", "Lyrics"));
     b.append(el("span", "sc" + (scale(s) ? "" : " none"), scale(s) || "–"));
     b.onclick = () => { location.hash = s.id; }; box.append(b);
@@ -109,7 +110,7 @@ function frames(o, i) {
   [...box.children].forEach(f => { if (!near.some(s => s.id === f.dataset.id)) f.remove(); });
   near.forEach(s => {
     let f = [...box.children].find(f => f.dataset.id === s.id); if (f && f.dataset.site !== site(s)) { f.remove(); f = null; }
-    if (!f) { f = el("iframe", site(s)); f.dataset.id = s.id; f.dataset.site = site(s); f.title = "Lyrics page for " + s.t; f.setAttribute("sandbox", "allow-same-origin"); f.style.height = ({gm: 3400, hl: 4800, m3: 4800, ms: 7000})[site(s)] + "px"; f.src = page(s); box.append(f); }
+    if (!f) { f = el("iframe", site(s)); f.dataset.id = s.id; f.dataset.site = site(s); f.title = "Lyrics page for " + title(s); f.setAttribute("sandbox", "allow-same-origin"); f.style.height = ({gm: 3400, hl: 4800, m3: 4800, ms: 7000})[site(s)] + "px"; f.src = page(s); box.append(f); }
     f.hidden = s !== o[i];
   });
 }
@@ -119,9 +120,9 @@ function show() {
   if (!s) { $("find").value = ""; list(); const c = document.querySelector(".row.on"); if (c) c.scrollIntoView({block: "center"}); else scrollTo(0, 0); return; }
   last = s.id; try { localStorage.setItem("songbook-last", last); } catch (e) {}
   const st = $("strip"); st.textContent = "";
-  o.forEach((x, k) => { const b = el("button", x === s ? "on" : "", (k + 1) + " " + x.t.split(" ").slice(0, 2).join(" ")); b.onclick = () => go(x); st.append(b); });
+  o.forEach((x, k) => { const b = el("button", x === s ? "on" : "", (k + 1) + " " + title(x).split(" ").slice(0, 2).join(" ")); b.onclick = () => go(x); st.append(b); });
   const on = st.children[i]; st.scrollLeft = on.offsetLeft - (st.clientWidth - on.offsetWidth) / 2;
-  $("ttl").textContent = (i + 1) + ". " + s.t;
+  $("ttl").textContent = (i + 1) + ". " + title(s);
   const f = $("inf"); f.textContent = ""; f.append(el("strong", "", "Scale " + (scale(s) || "not set")), " · " + (raag(s) === "To confirm" ? "Raag to confirm" : label(s)) + (s.film ? " · " + s.film : ""));
   frames(o, i);
   const w = $("words"); w.textContent = words(s); w.lang = s.l;
@@ -136,8 +137,8 @@ function show() {
     w.append(d);
   }
   const P = o[i - 1], N = o[i + 1];
-  $("prev").disabled = !P; $("prev").textContent = P ? "‹ " + P.t : "Start"; $("prev").onclick = () => go(P);
-  $("next").disabled = !N; $("next").textContent = N ? N.t + " ›" : "End"; $("next").onclick = () => go(N);
+  $("prev").disabled = !P; $("prev").textContent = P ? "‹ " + title(P) : "Start"; $("prev").onclick = () => go(P);
+  $("next").disabled = !N; $("next").textContent = N ? title(N) + " ›" : "End"; $("next").onclick = () => go(N);
   const emb = !words(s) && page(s); $("sm").hidden = $("lg").hidden = !!emb; $("alt").hidden = !(emb && s.m3 && s.ms);
   $("alt").onclick = () => { alt[s.id] = !alt[s.id]; show(); };
   $("ed").onclick = () => edit(s);
