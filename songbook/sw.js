@@ -5,6 +5,6 @@ self.addEventListener("activate", e => e.waitUntil(self.clients.claim()));
 self.addEventListener("fetch", e => {
   if (e.request.method !== "GET" || new URL(e.request.url).origin !== location.origin) return;
   const net = fetch(e.request).then(r => { if (r.ok) { const k = r.clone(); caches.open(C).then(c => c.put(e.request, k)); } return r; });
-  const slow = new Promise((_, no) => setTimeout(no, 3000));
+  const slow = new Promise((_, no) => setTimeout(no, 1200));
   e.respondWith(Promise.race([net, slow]).catch(() => caches.match(e.request, {ignoreSearch: true}).then(r => r || net)));
 });
