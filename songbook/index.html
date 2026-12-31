@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0a0a0f">
+<title>New Year Songbook</title>
+<link rel="icon" href="/images/favicon-32.png">
+<link rel="apple-touch-icon" href="/images/icon-192.png">
+<style>
+:root{--bg:#0a0a0f;--card:#16161f;--line:#2b2b38;--text:#f3f1ea;--mut:#a5a3ae;--gold:#f0a500;--fs:24px}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.4 system-ui,-apple-system,"Kohinoor Devanagari","Malayalam Sangam MN","Noto Sans Devanagari","Noto Sans Malayalam",sans-serif}
+button,input,select,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-height:44px}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 16px 10px;z-index:2}
+main{max-width:760px;margin:auto;padding:0 16px 110px}
+h1{font-size:20px;margin:0 0 8px}
+#find{width:100%;font-size:16px}
+h2{font-size:15px;color:var(--gold);margin:26px 0 4px}
+.row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:11px 0}
+.num{width:26px;color:var(--mut);font-variant-numeric:tabular-nums}
+.nm{flex:1;min-width:0}.nm small{display:block;color:var(--mut);font-size:14px}
+.sc{font-weight:700;color:var(--gold);font-size:18px;min-width:34px;text-align:right}
+.sc.none{color:var(--mut);font-weight:400}
+.has{color:#6fcf97;font-size:13px}
+.top{display:flex;gap:8px;align-items:center}
+.top b{flex:1;min-width:0;font-size:18px;line-height:1.25}
+.meta{color:var(--mut);font-size:14px;margin-top:6px}.meta strong{color:var(--gold)}
+#words{white-space:pre-wrap;font-size:var(--fs);line-height:1.65;padding:18px 0;overflow-wrap:anywhere}
+.empty{color:var(--mut);font-size:16px;padding:20px 0}
+.empty a,.acts a{color:var(--gold)}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;gap:8px;background:var(--bg);border-top:1px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
+nav button{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav .home{flex:0 0 auto;color:var(--gold)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0}
+dialog{width:min(680px,94vw);background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:14px;padding:16px}
+dialog::backdrop{background:#000a}
+dialog label{display:block;margin-bottom:10px;color:var(--mut);font-size:14px}
+dialog input,dialog select,dialog textarea{display:block;width:100%;margin-top:4px;color:var(--text);font-size:16px}
+dialog textarea{height:42vh}
+</style>
+</head>
+<body>
+<section id="list">
+  <header><h1>New Year Songbook</h1><input id="find" type="search" placeholder="Search songs, raag or scale" aria-label="Search songs"></header>
+  <main><div id="rows"></div>
+    <div class="acts"><button id="imp">Import lyrics file</button><button id="exp">Save backup file</button><input id="file" type="file" accept=".json,application/json" hidden></div>
+    <p class="meta" id="msg" role="status">Lyrics and changes you add stay on this device. To move them to another phone, save a backup file here and import it there.</p>
+  </main>
+</section>
+<section id="song" hidden>
+  <header><div class="top"><b id="ttl"></b><button id="sm" aria-label="Smaller text">A−</button><button id="lg" aria-label="Larger text">A+</button><button id="ed">Edit</button></div><div class="meta" id="inf"></div></header>
+  <main><div id="words"></div></main>
+  <nav><button id="prev"></button><button class="home" id="home">All songs</button><button id="next"></button></nav>
+</section>
+<dialog id="dlg"><form method="dialog">
+  <label>Scale<input id="eS" autocomplete="off"></label>
+  <label>Raag<select id="eR"></select></label>
+  <label>Lyrics<textarea id="eL"></textarea></label>
+  <div class="top"><button value="ok">Save</button><button value="no" formnovalidate>Cancel</button></div>
+</form></dialog>
+<script src="songs.js"></script>
+<script>
+const $ = id => document.getElementById(id), KEY = "songbook-ny2026";
+let mine = {}; try { mine = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(mine)); return true; } catch (e) { alert("Could not save on this device."); return false; } };
+const val = (s, k) => (mine[s.id] && mine[s.id][k] != null) ? mine[s.id][k] : (s[k] || "");
+const raag = s => val(s, "raag"), scale = s => val(s, "s"), words = s => val(s, "words");
+const label = s => raag(s) === s.raag && s.note ? s.note : raag(s);
+const order = () => SECTIONS.flatMap(r => SONGS.filter(s => raag(s) === r));
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+let lastScroll = 0;
+
+function list() {
+  const q = $("find").value.trim().toLowerCase(), box = $("rows"); box.textContent = ""; let sec = "";
+  order().forEach((s, i) => {
+    if (q && ![s.t, s.n, label(s), raag(s), scale(s), s.film].join(" ").toLowerCase().includes(q)) return;
+    if (raag(s) !== sec) { sec = raag(s); box.append(el("h2", "", sec === "To confirm" ? "Raag to confirm" : sec)); }
+    const b = el("button", "row"); b.append(el("span", "num", i + 1));
+    const n = el("span", "nm", s.t); if (s.n) n.append(el("small", "", s.n)); b.append(n);
+    if (words(s)) b.append(el("span", "has", "Lyrics"));
+    b.append(el("span", "sc" + (scale(s) ? "" : " none"), scale(s) || "–"));
+    b.onclick = () => { location.hash = s.id; }; box.append(b);
+  });
+  if (!box.children.length) box.append(el("p", "empty", "No song matches that search."));
+}
+function show() {
+  const o = order(), i = o.findIndex(s => s.id === location.hash.slice(1)), s = o[i];
+  if (s && !$("list").hidden) lastScroll = scrollY;
+  $("list").hidden = !!s; $("song").hidden = !s;
+  if (!s) { list(); scrollTo(0, lastScroll); return; }
+  $("ttl").textContent = (i + 1) + ". " + s.t;
+  const f = $("inf"); f.textContent = ""; f.append(el("strong", "", "Scale " + (scale(s) || "not set")), " · " + (raag(s) === "To confirm" ? "Raag to confirm" : label(s)) + (s.film ? " · " + s.film : ""));
+  const w = $("words"); w.textContent = words(s); w.lang = s.l;
+  if (!words(s)) {
+    const d = el("div", "empty"); if (s.q) d.append(el("p", "", s.q));
+    if (s.fam) d.append(el("p", "", "Family song. Tap Edit to type the words."));
+    else {
+      const a = el("a", "", "Open lyrics page"); a.target = "_blank"; a.rel = "noopener";
+      a.href = s.ms ? "https://ml.msidb.org/s.php?" + s.ms : "https://www.google.com/search?q=" + encodeURIComponent((s.n || s.t) + " " + (s.film || "") + (s.l === "hi" ? " lyrics in Hindi" : " Malayalam lyrics"));
+      d.append(a, el("p", "", "Copy the words there, then tap Edit and paste them here."));
+    }
+    w.append(d);
+  }
+  const P = o[i - 1], N = o[i + 1];
+  $("prev").disabled = !P; $("prev").textContent = P ? "‹ " + P.t : "Start"; $("prev").onclick = () => { location.hash = P.id; };
+  $("next").disabled = !N; $("next").textContent = N ? N.t + " ›" : "End"; $("next").onclick = () => { location.hash = N.id; };
+  $("ed").onclick = () => edit(s); scrollTo(0, 0); awake();
+}
+function edit(s) {
+  $("eS").value = scale(s); $("eL").value = words(s); $("eL").lang = s.l; $("eR").textContent = "";
+  SECTIONS.forEach(r => $("eR").append(new Option(r, r, false, r === raag(s))));
+  $("dlg").returnValue = ""; $("dlg").showModal();
+  $("dlg").onclose = () => { if ($("dlg").returnValue !== "ok") return; mine[s.id] = {s: $("eS").value.trim(), raag: $("eR").value, words: $("eL").value.trim()}; save(); show(); };
+}
+let fs = +localStorage.getItem("songbook-fs") || 24;
+const size = d => { fs = Math.min(48, Math.max(16, fs + d)); document.documentElement.style.setProperty("--fs", fs + "px"); try { localStorage.setItem("songbook-fs", fs); } catch (e) {} };
+size(0); $("sm").onclick = () => size(-2); $("lg").onclick = () => size(2);
+$("home").onclick = () => { location.hash = ""; };
+$("find").oninput = list;
+$("imp").onclick = () => $("file").click();
+$("file").onchange = async () => {
+  const f = $("file").files[0]; if (!f) return; let n = 0;
+  try {
+    const d = JSON.parse(await f.text());
+    if (d.songbook) { for (const s of SONGS) if (d.songbook[s.id]) { mine[s.id] = d.songbook[s.id]; n++; } }
+    else {
+      const rows = Array.isArray(d) ? d : Object.values(d).find(Array.isArray) || [];
+      for (const s of SONGS) {
+        if (!s.m || words(s)) continue; const re = new RegExp(s.m, "i"), r = rows.find(x => x && x.lyrics && re.test(x.title || ""));
+        if (r) { mine[s.id] = Object.assign({}, mine[s.id], {words: String(r.lyrics)}); n++; }
+      }
+    }
+    if (save()) $("msg").textContent = n + (n === 1 ? " song" : " songs") + " updated from " + f.name + ".";
+  } catch (e) { $("msg").textContent = "That file could not be read. Choose a songbook backup or a lyrics JSON file."; }
+  $("file").value = ""; list();
+};
+$("exp").onclick = () => { const a = el("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify({songbook: mine})], {type: "application/json"})); a.download = "songbook-backup.json"; a.click(); };
+let lock; async function awake() { try { if (!$("song").hidden && (!lock || lock.released)) lock = await navigator.wakeLock.request("screen"); } catch (e) {} }
+document.addEventListener("visibilitychange", () => { if (!document.hidden) awake(); });
+addEventListener("hashchange", show); show();
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+</script>
+</body>
+</html>
