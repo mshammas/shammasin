@@ -92,7 +92,7 @@ function list() {
   const q = $("find").value.trim().toLowerCase(), box = $("rows"); box.textContent = ""; let sec = "";
   order().forEach((s, i) => {
     if (q && ![s.t, s.n, label(s), raag(s), scale(s), s.film].join(" ").toLowerCase().includes(q)) return;
-    if (raag(s) !== sec) { sec = raag(s); box.append(el("h2", "", sec === "To confirm" ? "Raag to confirm" : sec)); }
+    if (raag(s) !== sec) { sec = raag(s); box.append(el("h2", "", sec.startsWith("To confirm") ? "Raag to confirm" : sec)); }
     const b = el("button", "row" + (s.id === last ? " on" : "")); b.append(el("span", "num", i + 1));
     const n = el("span", "nm", title(s)); if (other(s)) n.append(el("small", "", other(s))); b.append(n);
     if (words(s)) b.append(el("span", "has", "Lyrics"));
@@ -123,7 +123,7 @@ function show() {
   o.forEach((x, k) => { const b = el("button", x === s ? "on" : "", (k + 1) + " " + title(x).split(" ").slice(0, 2).join(" ")); b.onclick = () => go(x); st.append(b); });
   const on = st.children[i]; st.scrollLeft = on.offsetLeft - (st.clientWidth - on.offsetWidth) / 2;
   $("ttl").textContent = (i + 1) + ". " + title(s);
-  const f = $("inf"); f.textContent = ""; f.append(el("strong", "", "Scale " + (scale(s) || "not set")), " · " + (raag(s) === "To confirm" ? "Raag to confirm" : label(s)) + (s.film ? " · " + s.film : ""));
+  const f = $("inf"); f.textContent = ""; f.append(el("strong", "", "Scale " + (scale(s) || "not set")), " · " + (raag(s).startsWith("To confirm") ? "Raag to confirm" : label(s)) + (s.film ? " · " + s.film : ""));
   frames(o, i);
   const w = $("words"); w.textContent = words(s); w.lang = s.l;
   if (!words(s)) {

@@ -1,6 +1,6 @@
 // Tonight's set. `raag` decides the section; order inside a section is the order here.
 // Lyrics pages: gm geetmanjusha, m3 m3db, ms msidb (backup), hl hindilyrics4u (yh: where its Hindi image starts). y3 / y: where the words start on m3db / msidb (px). m: title pattern used when importing a lyrics file.
-window.SECTIONS = ["Yaman","Des","Pahadi","Darbari","Bilawal","Bhoop","Shivaranjani","Kirwani","Pilu / Kaapi","To confirm","Bhairavi"];
+window.SECTIONS = ["Yaman","Des","Pahadi","Darbari","Bhoop","Shivaranjani","Pilu / Kaapi","To confirm","Bilawal","Kirwani","To confirm (1.5)","Bhairavi"];
 window.SONGS = [
  {id:"innale",m3:"9897",y3:671,t:"Innale Mayangumbol",n:"ഇന്നലെ മയങ്ങുമ്പോൾ",l:"ml",s:"1.5",raag:"Yaman",note:"Yaman Kalyan",film:"Anweshichu Kandethiyilla (1967)",ms:949,y:1182},
  {id:"kadale",m3:"kadale-neelakkadale",y3:619,t:"Kadale (Neelakkadale)",n:"കടലേ നീലക്കടലേ",l:"ml",s:"1.5",raag:"Yaman",note:"Yaman Kalyan",film:"Dweepu (1977)",ms:4142,y:1147,q:"Is this the right Kadale?"},
@@ -27,7 +27,7 @@ window.SONGS = [
  {id:"manikya",m3:"maanikkya-malaraaya",y3:462,t:"Manikya Malaraya",n:"മാണിക്യ മലരായ",l:"ml",s:"4.5",raag:"To confirm"},
  {id:"illimulam",m3:"8757",y3:671,t:"Illimulam Kayalile",n:"ഇല്ലിമുളം കാടുകളിൽ",l:"ml",s:"1.5",raag:"Bilawal",note:"Shankarabharanam (Bilawal)",film:"Mudiyanaya Puthran (play)",q:"Is this the right Illimulam?"},
  {id:"naaliya",m3:"33285",y3:667,t:"Naaliya Likkathitt",n:"ഞാലിയലിക്കത്തിട്ട്",l:"ml",s:"4.5",raag:"To confirm",film:"Daivanamathil"},
- {id:"madura",m3:"12015",y3:619,t:"Madura Pathinezhu Kari",n:"മധുരപ്പതിനേഴുകാരി",l:"ml",s:"1.5",raag:"To confirm",film:"Ammaye Kaanaan (1963)",ms:268,y:1066},
+ {id:"madura",m3:"12015",y3:619,t:"Madura Pathinezhu Kari",n:"മധുരപ്പതിനേഴുകാരി",l:"ml",s:"1.5",raag:"To confirm (1.5)",film:"Ammaye Kaanaan (1963)",ms:268,y:1066},
  {id:"viriyunna",t:"Viriyunna",n:"വിരിയുന്ന മുല്ലപ്പൂവിന്റെ",words:`വിരിയുന്ന മുല്ലപ്പൂവിന്റെ
 പരിമളമെങ്ങും വീശിടുന്നല്ലോ (2)
 ആ.... ആ.... ആ....
